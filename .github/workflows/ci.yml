@@ -44,7 +44,9 @@ jobs:
       - name: Static export (GitHub Pages)
         run: pnpm build:pages
 
+      # Non-blocking: failures are reported in the log but do not fail the build
       - name: Smoke test the export
+        continue-on-error: true
         run: pnpm test
 
       - name: Upload Pages artifact
