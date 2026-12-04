@@ -1,0 +1,40 @@
+{
+  "name": "cartographier-le-chaos",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "content": "velite build --strict",
+    "dev": "velite build --strict && next dev",
+    "build": "velite build --strict && next build",
+    "build:pages": "NEXT_PUBLIC_DEPLOY=pages pnpm build",
+    "start": "node scripts/check-server-build.mjs && next start",
+    "lint": "eslint",
+    "typecheck": "velite build --strict && tsc --noEmit",
+    "test": "node scripts/check-export.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.84.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simple-icons": "^16.39.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.10.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "~6.0.3",
+    "velite": "^0.4.0"
+  },
+  "packageManager": "pnpm@12.25.1"
+}

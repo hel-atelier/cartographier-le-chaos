@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+/*
+ * Gilt Folio palette.
+ * Light: parchment ground, royal blue leads, gold for small details.
+ * Dark: Archive Stone (black + bone) with the same blue and gold, lifted for contrast.
+ * The theme follows the OS setting.
+ */
+:root {
+  --bg: #efe6d3;
+  --bg-deep: #e6dac2;
+  --surface: #f5eee0;
+  --ink: #231f18;
+  --muted: #625947;
+  --line: #d6c9ae;
+  --outline: #a99b7e;
+  --primary: #2b48a6;
+  --on-primary: #f7f1e3;
+  --primary-container: #dce0f0;
+  --on-primary-container: #14275e;
+  --gold: #7e5a0e;
+  --gold-bright: #b8892a;
+  --gold-container: #ebd9a6;
+  --on-gold-container: #4a3405;
+  --glass: 251 246 236;
+  --rim: 255 255 255;
+  --shadow: 74 58 30;
+  --contour: #cdbf9f;
+  --horizon: rgb(74 58 30 / 0.12);
+  --glow-gold: rgb(214 170 72 / 0.55);
+  --glow-blue: rgb(60 92 200 / 0.3);
+  --ghost: rgb(35 31 24 / 0.055);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0b;
+    --bg-deep: #121211;
+    --surface: #161614;
+    --ink: #d9d7d1;
+    --muted: #8f8b83;
+    --line: #2c2b28;
+    --outline: #55524c;
+    --primary: #8ba4ff;
+    --on-primary: #0d1a4a;
+    --primary-container: #1c2c66;
+    --on-primary-container: #dce3ff;
+    --gold: #d6b25e;
+    --gold-bright: #d6b25e;
+    --gold-container: #3a2e10;
+    --on-gold-container: #f1dda6;
+    --glass: 30 30 28;
+    --rim: 217 215 209;
+    --shadow: 0 0 0;
+    --contour: #22211f;
+    --horizon: rgb(214 178 94 / 0.09);
+    --glow-gold: rgb(214 178 94 / 0.3);
+    --glow-blue: rgb(80 110 240 / 0.38);
+    --ghost: rgb(217 215 209 / 0.045);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-outline: var(--outline);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-container: var(--gold-container);
+  --color-on-gold-container: var(--on-gold-container);
+  --color-glass: rgb(var(--glass) / 0.58);
+  --color-rim: rgb(var(--rim) / 0.3);
+  --color-ghost: var(--ghost);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-gothic: var(--font-grenze-gotisch);
+  --font-pixel: var(--font-silkscreen);
+
+  --ease-out-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shared by app/layout.tsx and app/global-not-found.tsx. */
+@layer base {
+  body {
+    @apply min-h-dvh bg-bg text-ink antialiased;
+  }
+
+  ::selection {
+    background: var(--gold-container);
+    color: var(--on-gold-container);
+  }
+}
+
+/* Frosted Material surface */
+@utility glass {
+  background: rgb(var(--glass) / 0.58);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgb(var(--rim) / 0.3);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--rim) / 0.35),
+    0 12px 32px -14px rgb(var(--shadow) / 0.45);
+}
+
+/* Page ground glows  */
+.page-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(min(7vmax, 90px));
+}
+
+.page-glow--gold {
+  width: 46vmin;
+  height: 46vmin;
+  right: 6%;
+  top: 18%;
+  background: var(--glow-gold);
+}
+
+.page-glow--blue {
+  width: 60vmin;
+  height: 46vmin;
+  left: 18%;
+  bottom: -12%;
+  background: var(--glow-blue);
+}

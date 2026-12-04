@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="CLC over FMG">
+  <!-- Placeholder portrait. Replace with a photo (and update CONTACT_HERO.portrait in lib/data/contact.ts). -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#f5eee0"/>
+      <stop offset="1" stop-color="#d9c9a6"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#b8892a" stroke-width="2" stroke-dasharray="2 8"/>
+  <text x="200" y="170" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" letter-spacing="6" fill="#231f18">CLC</text>
+  <line x1="110" y1="200" x2="290" y2="200" stroke="#7e5a0e" stroke-width="3"/>
+  <circle cx="200" cy="200" r="6" fill="#7e5a0e"/>
+  <text x="200" y="285" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" letter-spacing="6" fill="#2b48a6">FMG</text>
+</svg>

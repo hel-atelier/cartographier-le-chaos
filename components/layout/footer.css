@@ -1,0 +1,313 @@
+.ft-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ---------- Stage ---------- */
+.fs-stage {
+  position: relative;
+  height: 34rem;
+  width: 100%;
+  isolation: isolate;
+}
+
+.fs-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Horizon: where the page ends. A hairline in gold, faded at both ends, over a soft tint that
+   falls from it into the rings. */
+.fs-horizon {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16rem;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--horizon), transparent);
+}
+
+.fs-horizon::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-bright) 20%,
+    var(--gold-bright) 80%,
+    transparent
+  );
+  opacity: 0.55;
+}
+
+.fs-hud,
+.fs-scale,
+.fs-vertical,
+.fs-crop {
+  position: absolute;
+}
+
+.fs-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.fs-hud__label {
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.fs-hud__value {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* below the glitch strip */
+.fs-hud--tl {
+  left: clamp(1.25rem, 4vw, 3rem);
+  top: 12rem;
+}
+
+.fs-hud--tr {
+  right: clamp(1.25rem, 4vw, 3rem);
+  top: 12rem;
+  align-items: flex-end;
+}
+
+/* crop marks at the four corners of the usable area */
+.fs-crop {
+  width: 22px;
+  height: 22px;
+  border-color: var(--gold-bright);
+  opacity: 0.8;
+}
+
+.fs-crop--tl {
+  left: 0.75rem;
+  top: 10.5rem;
+  border-left: 1px solid;
+  border-top: 1px solid;
+}
+
+.fs-crop--tr {
+  right: 0.75rem;
+  top: 10.5rem;
+  border-right: 1px solid;
+  border-top: 1px solid;
+}
+
+.fs-crop--bl {
+  left: 0.75rem;
+  bottom: 0.75rem;
+  border-left: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.fs-crop--br {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+/* scale bar, bottom left */
+.fs-scale {
+  left: clamp(1.25rem, 4vw, 3rem);
+  bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.fs-scale__bar {
+  display: grid;
+  grid-template-columns: repeat(4, 32px);
+  height: 6px;
+  border: 1px solid var(--ink);
+}
+
+.fs-scale__bar i:nth-child(odd) {
+  background: var(--ink);
+}
+
+.fs-scale__labels {
+  display: grid;
+  grid-template-columns: repeat(4, 32px);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+/* vertical edge text */
+.fs-vertical {
+  top: 58%;
+  writing-mode: vertical-rl;
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--outline);
+  white-space: nowrap;
+}
+
+.fs-vertical--left {
+  left: 0.9rem;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.fs-vertical--right {
+  right: 0.9rem;
+  transform: translateY(-50%);
+}
+
+.ft-social:focus-visible,
+.ft-link:focus-visible,
+.ft-top:focus-visible,
+.ft-mark:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Link block ---------- */
+.ft-label {
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ft-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.1rem;
+  width: fit-content;
+}
+
+.ft-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: linear-gradient(currentColor, currentColor) 0 85% / 0 1px no-repeat;
+  transition:
+    color 150ms var(--ease-out-ui),
+    background-size 240ms var(--ease-out-ui);
+}
+
+.ft-link:hover {
+  color: var(--ink);
+  background-size: 100% 1px;
+}
+
+.ft-socials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.ft-social {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: transform 150ms var(--ease-out-ui);
+}
+
+.ft-social:hover {
+  transform: translateY(-2px);
+}
+
+.ft-social__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  color: var(--muted);
+  transition: color 150ms var(--ease-out-ui);
+}
+
+.ft-social:hover .ft-social__icon {
+  color: var(--brand, var(--ink));
+}
+
+.ft-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.25rem 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.ft-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.ft-top:hover span {
+  transform: translateY(-2px);
+}
+
+.ft-top span {
+  transition: transform 150ms var(--ease-out-ui);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767px) {
+  .fs-stage {
+    height: 30rem;
+  }
+
+  .fs-vertical {
+    display: none;
+  }
+
+  .fs-hud--tl,
+  .fs-hud--tr {
+    top: 10.5rem;
+  }
+
+  .fs-crop--tl,
+  .fs-crop--tr {
+    top: 9.5rem;
+  }
+
+  .fs-scale {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-social,
+  .ft-link,
+  .ft-top span {
+    transition: none;
+  }
+}

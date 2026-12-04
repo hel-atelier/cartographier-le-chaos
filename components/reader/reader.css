@@ -1,0 +1,615 @@
+.rd {
+  --rd-display: var(--font-grenze-gotisch), serif;
+  --rd-text: var(--font-literata), Georgia, 'Times New Roman', serif;
+  --rd-measure: 41rem;
+  color: var(--ink);
+  padding-block: clamp(6.5rem, 12vw, 9rem) clamp(4rem, 8vw, 6rem);
+}
+
+.rd--aquamarine {
+  --rd-display: var(--font-cinzel-decorative), serif;
+}
+
+.rd--chaos {
+  --rd-display: var(--font-unifraktur), serif;
+}
+
+.rd-col {
+  width: 100%;
+  max-width: calc(var(--rd-measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Header ---------- */
+.rd-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.rd-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: color 150ms var(--ease-out-ui);
+}
+
+.rd-back:hover {
+  color: var(--primary);
+}
+
+.rd-back:focus-visible,
+.rd-step:focus-visible,
+.rd-picker__button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.rd-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+}
+
+.rd-kicker__fr {
+  font-family: var(--rd-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.rd-kicker__en {
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rd-numeral {
+  font-family: var(--rd-display);
+  font-size: clamp(4rem, 12vw, 6.5rem);
+  line-height: 0.9;
+  color: var(--gold);
+}
+
+.rd--aquamarine .rd-numeral {
+  font-family: var(--font-cinzel), serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.rd-title {
+  max-width: 22ch;
+  font-family: var(--rd-text);
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.rd-lede {
+  max-width: 36ch;
+  font-family: var(--rd-text);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.rd-meta {
+  display: flex;
+  gap: 0.6rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.rd-fleuron {
+  width: 100%;
+  margin-top: 1.25rem;
+  font-size: 1rem;
+}
+
+/* ---------- Body ---------- */
+.rd-prose {
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  font-family: var(--rd-text);
+  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.2rem);
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--ink) 90%, var(--muted));
+  hyphens: auto;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.rd-prose > * + * {
+  margin-top: 1.25em;
+}
+
+/* drop cap on the opening paragraph */
+.rd-prose > p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--rd-display);
+  font-size: 3.6em;
+  line-height: 0.82;
+  color: var(--gold);
+}
+
+.rd--chaos .rd-prose > p:first-child::first-letter,
+.rd--chaos .rd-numeral {
+  background: var(--psy);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bp-drift 14s linear infinite;
+}
+
+.rd-prose h2,
+.rd-prose h3,
+.rd-prose h4 {
+  font-family: var(--rd-text);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.rd-prose h2 {
+  margin-top: 2.2em;
+  font-size: 1.6em;
+}
+
+.rd-prose h3 {
+  margin-top: 1.8em;
+  font-size: 1.25em;
+}
+
+.rd-prose h4 {
+  margin-top: 1.6em;
+  font-size: 1em;
+  font-style: italic;
+}
+
+.rd-prose :is(h2, h3, h4) + * {
+  margin-top: 0.6em;
+}
+
+.rd-prose strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.rd-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 150ms var(--ease-out-ui);
+}
+
+.rd-prose a:hover {
+  text-decoration-color: var(--primary);
+}
+
+.rd-prose ul,
+.rd-prose ol {
+  padding-left: 1.4em;
+}
+
+.rd-prose ul {
+  list-style: '✦  ';
+}
+
+.rd-prose ul li::marker {
+  color: var(--gold);
+}
+
+.rd-prose ol {
+  list-style: decimal;
+}
+
+.rd-prose ol li::marker {
+  font-variant-numeric: oldstyle-nums;
+  color: var(--gold);
+}
+
+.rd-prose li + li {
+  margin-top: 0.4em;
+}
+
+.rd-prose blockquote {
+  padding-left: 1.25em;
+  border-left: 2px solid var(--gold-bright);
+  font-style: italic;
+  color: var(--muted);
+}
+
+.rd-prose hr {
+  display: flex;
+  justify-content: center;
+  height: auto;
+  overflow: visible;
+  border: 0;
+  margin-block: 2.5em;
+  color: var(--gold);
+}
+
+.rd-prose hr::before {
+  content: '✦  ✦  ✦';
+  letter-spacing: 0.3em;
+}
+
+.rd-prose img {
+  display: block;
+  width: 100%;
+  /* keeps the ratio from width/height attributes, so the space is reserved before load */
+  height: auto;
+  border-radius: 12px;
+}
+
+.rd-prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--ghost);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.85em;
+}
+
+.rd-prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.85em;
+  line-height: 1.6;
+  hyphens: none;
+  scrollbar-color: var(--outline) transparent;
+}
+
+.rd-prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.rd-prose table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  hyphens: none;
+  scrollbar-color: var(--outline) transparent;
+}
+
+.rd-prose th,
+.rd-prose td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.rd-prose th {
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---------- Footer: end mark, previous / next, chapter picker ---------- */
+.rd-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+}
+
+.rd-end {
+  letter-spacing: 0.6em;
+  color: var(--gold);
+}
+
+.rd-steps {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .rd-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rd-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 7rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  transition:
+    transform 150ms var(--ease-out-ui),
+    box-shadow 150ms var(--ease-out-ui);
+}
+
+.rd-step--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+a.rd-step:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -18px rgb(var(--shadow) / 0.6);
+}
+
+.rd-step--empty {
+  justify-content: center;
+  border: 1px dashed var(--line);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.rd-step__dir {
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.rd-step__title {
+  font-family: var(--rd-text);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.rd-step__num {
+  margin-right: 0.5rem;
+  font-family: var(--rd-display);
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.rd--aquamarine .rd-step__num {
+  font-family: var(--font-cinzel), serif;
+}
+
+.rd-step__meta {
+  margin-top: auto;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.rd-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.rd-picker__label {
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rd-picker__field {
+  position: relative;
+  width: min(100%, 26rem);
+}
+
+.rd-picker__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem 0.6rem 1.2rem;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  background: rgb(var(--glass) / 0.7);
+  font-family: var(--rd-text);
+  font-size: 1rem;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out-ui);
+}
+
+.rd-picker__button:hover,
+.rd-picker[data-open] .rd-picker__button {
+  border-color: var(--gold);
+}
+
+.rd-picker__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rd-picker__chevron {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.2rem;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  rotate: 45deg;
+  transition:
+    rotate 200ms var(--ease-out-ui),
+    margin 200ms var(--ease-out-ui);
+}
+
+.rd-picker[data-open] .rd-picker__chevron {
+  margin-top: 0.2rem;
+  rotate: 225deg;
+}
+
+.rd-picker__list {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: min(19rem, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.4rem;
+  border: 1px solid var(--outline);
+  border-radius: 1.4rem;
+  background: var(--surface); /* solid: a see-through list let the page show through it */
+  box-shadow: 0 18px 36px -16px rgb(var(--shadow) / 0.7);
+  scrollbar-color: var(--outline) transparent;
+  scrollbar-width: thin;
+}
+
+.rd-picker__list[hidden] {
+  display: none;
+}
+
+.rd-picker__list:focus-visible {
+  outline: none; /* the active option is highlighted instead; the gold border marks focus */
+  border-color: var(--gold);
+}
+
+.rd-picker__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--rd-text);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.rd-picker__option[data-active] {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.rd-picker__option[aria-selected='true'] {
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.rd-picker__here {
+  flex: none;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Reading progress: an obsidian pill filling with gold ---------- */
+.rd-progress {
+  --p: 0;
+  position: fixed;
+  z-index: 30; /* under the navbar's corners and menus (z-40/50) */
+  top: 1.1rem;
+  left: 50%;
+  width: min(18rem, 100vw - 12rem);
+  height: 0.7rem;
+  padding: 2px;
+  translate: -50% 0;
+  border-radius: 999px;
+  /* polished volcanic glass: a dark body, a cool sheen along the top, a gold hairline rim */
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 45%),
+    radial-gradient(120% 140% at 30% 0%, #2c2933, #0b0a0e 70%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--gold-bright) 45%, transparent),
+    inset 0 -2px 3px rgb(0 0 0 / 0.6),
+    0 6px 16px -6px rgb(var(--shadow) / 0.55);
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rd-progress {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--gold-bright) 30%, var(--outline)),
+      inset 0 -2px 3px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(255 255 255 / 0.04),
+      0 6px 18px -6px rgb(0 0 0 / 0.9);
+  }
+}
+
+.rd-progress__fill {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  /* lighter than --gold so it reads on the obsidian in both modes and every book theme */
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.4), transparent 55%),
+    linear-gradient(90deg, var(--gold-bright), color-mix(in srgb, var(--gold-bright) 62%, white));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--gold-bright) 55%, transparent);
+  /* clipped rather than scaled, so the gold keeps a round head at any length */
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0 round 999px);
+  transition: clip-path 120ms linear;
+}
+
+/* the last line read: a soft glow once the text is finished */
+.rd-progress[data-done] .rd-progress__fill {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--gold-bright) 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd--chaos .rd-prose > p:first-child::first-letter,
+  .rd--chaos .rd-numeral {
+    animation: none;
+  }
+
+  .rd-step,
+  .rd-back,
+  .rd-picker__button,
+  .rd-picker__chevron,
+  .rd-progress__fill {
+    transition: none;
+  }
+
+  a.rd-step:hover {
+    transform: none;
+  }
+}
