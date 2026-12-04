@@ -61,7 +61,7 @@ Open `http://localhost:3000`.
 | About, contact | Done |
 | RSS feed (`/rss.xml`), sitemap, Open Graph tags | Done |
 | CI and GitHub Pages deploy (`.github/workflows/ci.yml`) | Done |
-| Real copy and art in place of placeholders | Open |
+| Real copy and art in place of placeholders | Done |
 
 ## Documentation
 
