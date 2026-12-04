@@ -89,8 +89,8 @@ The current target. The site is a project site, served at `https://<user>.github
 That's all: the workflow is already in the repository.
 
 ### Workflow
-
-`.github/workflows/ci.yml` runs on every push to `main` (including merges from `dev`). Pushes to other branches and pull requests don't trigger it.
+Copy the workflows/ci.yml to.github/workflows/ci.yml.
+`.github/workflows/ci.yml` runs on every push to `main`. Pushes to other branches and pull requests don't trigger it.
 
 | Step | Command |
 |---|---|
